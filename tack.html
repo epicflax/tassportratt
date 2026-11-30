@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tack för din beställning – Tassporträtt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+body{margin:0;background:#f3eee6;color:#2a211c;font:17px/1.6 Inter,system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box}
+.card{background:#fffdf9;border:1px solid #ddd2c4;border-radius:18px;padding:clamp(24px,5vw,44px);max-width:560px}
+h1{font:500 clamp(28px,4vw,38px)/1.1 Fraunces,serif;margin:0 0 12px}
+.nr{display:inline-block;background:#f3eee6;border-radius:8px;padding:2px 10px;font-weight:600;letter-spacing:.05em}
+ol{padding-left:20px;margin:16px 0}
+a{color:#a24a28}
+.small{font-size:14px;color:#6b5d53}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>Tack för din beställning!</h1>
+<p id="nrRow" hidden>Ditt ordernummer: <span class="nr" id="nr"></span></p>
+<p>Betalningen är klar och du får ett kvitto på mejlen.</p>
+<ol>
+<li>Vi går igenom ditt foto och din text.</li>
+<li>Tavlan trycks och skickas, normalt inom 3–7 arbetsdagar.</li>
+</ol>
+<p>Vill du ändra något? Mejla <a href="mailto:epicflax80@gmail.com">epicflax80@gmail.com</a> med ditt ordernummer inom 1 timme, sedan går ordern till tryck.</p>
+<p class="small"><a href="/">Tillbaka till Tassporträtt</a> · <a href="/villkor.html">Köpvillkor</a></p>
+</div>
+<script>
+try{const n=localStorage.getItem('tass_order');if(n){document.getElementById('nr').textContent=n;document.getElementById('nrRow').hidden=false}}catch(_){}
+</script>
+</body>
+</html>

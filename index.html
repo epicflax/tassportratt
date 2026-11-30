@@ -41,7 +41,7 @@ main{max-width:1240px;margin:auto;padding:24px max(5vw,16px) 56px;display:grid;g
 .poster.a .photo{width:68cqw;height:78cqw;border-radius:0}
 .poster.b .photo{width:66cqw;height:66cqw;border-radius:50%;box-shadow:0 0 0 3.5cqw var(--ring,#f7f5ef)}
 .poster.c .photo{border-radius:30cqw 30cqw 0 0}
-.name{font:400 calc(12cqw*var(--ts,1)*var(--fit,1))/1 Fraunces;white-space:nowrap,serif;margin:0}
+.name{font:400 calc(12cqw*var(--ts,1)*var(--fit,1))/1 Fraunces,serif;white-space:nowrap;margin:0}
 .poster.c .name{font-style:italic}
 .rule{width:10cqw;height:.25cqw;background:currentColor;margin:2cqw auto}
 .breed{font:500 calc(2.4cqw*var(--ts,1))/1.2 Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase}
@@ -75,6 +75,10 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .done.show{display:block}
 .done h2{font:500 22px Fraunces,serif;margin:0 0 6px}
 .done dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:8px 0 0;font-size:15px}.done dt{color:var(--muted)}
+.status{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px}
+.status.err{border-color:var(--acc);color:var(--acc)}
+.warn{font-size:14px;color:var(--acc);margin:0;font-weight:500}
+input[type=email]{width:100%;font:16px Inter,sans-serif;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 .hide{display:none!important}
 .top-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px max(5vw,16px);max-width:1240px;margin:auto}
 .top-nav .brand img{display:block;width:clamp(150px,20vw,200px);height:auto}
@@ -124,7 +128,7 @@ a{color:var(--acc)}
 <main>
 <div class="stage">
 <div class="frame"><div class="poster c" id="poster" style="--pacc:#a24a28">
-<div class="in">
+<div class="in" id="pIn">
 <div class="top" id="pTop"></div>
 <div class="photo" id="pPhoto" role="img" aria-label="Ditt foto">Ditt foto här</div>
 <div id="pTexts">
@@ -141,12 +145,12 @@ a{color:var(--acc)}
 <legend>1. Ditt foto</legend>
 <div class="upload">
 <label class="btn2" for="file">Välj foto</label>
-<input type="file" id="file" accept="image/*" class="hide">
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" class="hide">
 <span class="hint" id="fileInfo">Inget foto valt</span>
 </div>
 <div class="tips"><strong>Så blir tavlan snyggast</strong>
-<ul><li>Ta bilden nära, i dagsljus och i hundens ögonhöjd.</li><li>Lämna lite luft ovanför öronen.</li><li>Skicka originalbilden – inte en skärmdump.</li></ul></div>
-<p class="hint hide" id="lowres">Bilden har låg upplösning och kan bli suddig i 30×40 cm. Testa en större bild om du har.</p>
+<ul><li>Ta bilden nära, i dagsljus och i djurets ögonhöjd.</li><li>Lämna lite luft ovanför öronen.</li><li>Använd originalbilden – inte en skärmdump.</li></ul></div>
+<p class="warn hide" id="lowres">Bilden har låg upplösning och kan bli suddig i 30×40 cm. Testa en större bild om du har.</p>
 </fieldset>
 
 <fieldset>
@@ -187,8 +191,8 @@ a{color:var(--acc)}
 <legend>4. Namn och rad under</legend>
 <label class="check"><input type="checkbox" id="showName" checked> Visa namn på tavlan</label>
 <div id="wName">
-<label class="l" for="name">Namn</label><input type="text" id="name" maxlength="14" value="Otto"><div class="count" id="cName">4/14</div>
-<label class="l" for="breed">Rad under namnet (valfri)</label><input type="text" id="breed" maxlength="22" value="Fransk bulldogg" placeholder="t.ex. ras eller smeknamn"><div class="count" id="cBreed">15/22</div>
+<label class="l" for="name">Namn</label><input type="text" id="name" maxlength="14" placeholder="t.ex. Otto"><div class="count" id="cName">0/14</div>
+<label class="l" for="breed">Rad under namnet (valfri)</label><input type="text" id="breed" maxlength="22" placeholder="t.ex. ras eller smeknamn"><div class="count" id="cBreed">0/22</div>
 </div>
 </fieldset>
 
@@ -202,18 +206,21 @@ a{color:var(--acc)}
 <p class="hint">Långa namn krymps automatiskt så att de får plats.</p>
 </fieldset>
 
+<fieldset>
+<legend>6. Din e-post</legend>
+<input type="email" id="email" autocomplete="email" placeholder="namn@exempel.se" aria-label="Din e-post">
+<p class="hint">Hit skickar vi orderbekräftelsen.</p>
+</fieldset>
+
 <label class="check"><input type="checkbox" id="ok"> Jag har kontrollerat att namn, årtal och text är rättstavade. Tavlan trycks exakt som den ser ut. Den är personligt tillverkad, så <a href="villkor.html">ångerrätt gäller inte</a>.</label>
 
 <div class="buy">
-<div class="price"><span id="pPrice">449 kr</span><small id="pSub">30×40 cm · fri frakt</small></div>
-<button class="cta" id="buy" type="submit" disabled>Beställ tavlan</button>
+<div class="price"><span id="pPrice">449 kr</span><small id="pSub">30×40 cm · fri frakt inom Sverige</small></div>
+<button class="cta" id="buy" type="submit" disabled>Gå till betalning</button>
 </div>
+<p class="small">Du kan ändra eller avbeställa inom 1 timme genom att mejla oss. Säker kortbetalning via Stripe.</p>
 
-<div class="done" id="done" role="status">
-<h2>Beställningarna öppnar inom kort</h2>
-<dl id="sum"></dl>
-<p class="hint" style="margin-top:10px">Kassan är inte öppen än – ingenting har beställts. Vill du ha din tavla redan nu? Mejla <a href="mailto:epicflax80@gmail.com">epicflax80@gmail.com</a> så hjälper vi dig.</p>
-</div>
+<div class="status hide" id="status" role="status" aria-live="polite"></div>
 </form>
 </main>
 <section class="band" id="sa-funkar-det">
@@ -240,65 +247,189 @@ a{color:var(--acc)}
 
 <script>
 {
+/* ---- Inställningar ---- */
+const SB_URL='https://dcguvovrmsauvroeozak.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRjZ3V2b3ZybXNhdXZyb2VvemFrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM0MDcxNzUsImV4cCI6MjEwODk4MzE3NX0.MDVHdP8QKXutN3Yz5uLOHXztUKf0iZfR5-TRpib6ouM'; // publik nyckel, får bara skapa ordrar
+const BUCKET='tass-foton';
+const STRIPE_POSTER='https://buy.stripe.com/28EaEX1Tg7eT0YQd5S5Rm00';   // 449 kr
+const STRIPE_RAM='https://buy.stripe.com/fZu7sL55sgPtbDu2re5Rm01';      // 949 kr
+const PRINT_W=2953, PRINT_H=3937;          // 30×40 cm i 250 dpi
+
 const $=id=>document.getElementById(id);
 const poster=$('poster');
 const BG=[['varmvit','Varmvit','#fbf8f3','#3a2a22','#a24a28','#f0e6da'],['sand','Sand','#e8dcc8','#3a2a22','#8a5a2e','#f5eee3'],['salvia','Salvia','#dce3d5','#253228','#3f5a45','#f7f5ef'],['dimbla','Dimblå','#d6dee6','#1f2c38','#3d5a78','#f4f6f8'],['puder','Puderrosa','#eed9d4','#3e2522','#a2504a','#faf1ee'],['terrakotta','Terrakotta','#b8603e','#fff6ef','#fff6ef','#d98a68'],['skog','Skogsgrön','#2f4a3c','#f1ece2','#d9c9a3','#3e5e4d'],['svart','Svart','#151515','#f3efe8','#c9a46a','#2a2a2a']];
 const FR=[['walnut','Valnöt','#5c3a22'],['oak','Ek','#c9a06c'],['black','Svart','#1b1b1b'],['white','Vit','#f4f2ee'],['none','Ingen ram','transparent']];
+const STYLE={a:'Rektangel',b:'Cirkel',c:'Båge'};
+const TS={'0.8':'Liten','1':'Mellan','1.2':'Stor'};
 const sw=(name,list,el,def)=>{el.innerHTML=list.map(x=>'<label class="opt"><input type="radio" name="'+name+'" value="'+x[0]+'"'+(x[0]===def?' checked':'')+'><span><i style="background:'+x[2]+'"></i>'+x[1]+'</span></label>').join('')};
 sw('bg',BG,$('bgList'),'varmvit');sw('fr',FR,$('frList'),'none');
 const pick=n=>document.querySelector('input[name='+n+']:checked').value;
-let photoInfo='Inget foto';
+let photoFile=null, photoImg=null, photoInfo='';
+
 function topText(){
   const v=$('topSel').value;
   if(v==='since')return 'Bästa vän sedan '+($('since').value||'');
   if(v==='heart')return 'För alltid i våra hjärtan';
   if(v==='years')return ($('y1').value||'')+' – '+($('y2').value||'');
-  if(v==='own')return $('own').value;
+  if(v==='own')return $('own').value.trim();
   return '';
 }
 function count(inp,out){const n=inp.value.length,m=inp.maxLength;out.textContent=n+'/'+m;out.classList.toggle('over',n>=m)}
+const emailOk=()=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('email').value.trim());
 function render(){
-  const st=document.querySelector('input[name=style]:checked').value;
-  poster.className='poster '+st;
+  poster.className='poster '+pick('style');
   const c=BG.find(x=>x[0]===pick('bg'));
   poster.style.setProperty('--pbg',c[2]);poster.style.setProperty('--pink',c[3]);poster.style.setProperty('--pacc',c[4]);poster.style.setProperty('--ring',c[5]);
   document.querySelector('.frame').className='frame f-'+pick('fr');
   const framed=pick('fr')!=='none';
   $('pPrice').textContent=framed?'949 kr':'449 kr';
-  $('pSub').textContent=framed?'30×40 cm med ram · fri frakt':'30×40 cm poster · fri frakt';
-  const ts=parseFloat(document.querySelector('input[name=ts]:checked').value);
+  $('pSub').textContent=(framed?'30×40 cm med ram':'30×40 cm poster')+' · fri frakt inom Sverige';
+  const ts=parseFloat(pick('ts'));
   const len=$('name').value.length;
   poster.style.setProperty('--ts',ts);
   poster.style.setProperty('--fit',Math.min(1,(9/ts)/Math.max(len,1)));
   const v=$('topSel').value;
   $('wSince').classList.toggle('hide',v!=='since');$('wYears').classList.toggle('hide',v!=='years');$('wOwn').classList.toggle('hide',v!=='own');
   const t=topText();$('pTop').textContent=t;$('pTop').classList.toggle('hide',!t);
-  const show=$('showName').checked;$('wName').classList.toggle('hide',!show);$('pTexts').classList.toggle('hide',!show);
-  $('pName').textContent=$('name').value;const b=$('breed').value;$('pBreed').textContent=b;
-  $('pRule').classList.toggle('hide',!b);$('pBreed').classList.toggle('hide',!b);
+  const show=$('showName').checked;$('wName').classList.toggle('hide',!show);
+  const nm=$('name').value.trim(), b=$('breed').value.trim();
+  $('pTexts').classList.toggle('hide',!show||(!nm&&!b));
+  $('pName').textContent=nm;$('pName').classList.toggle('hide',!nm);
+  $('pBreed').textContent=b;
+  $('pRule').classList.toggle('hide',!b||!nm);$('pBreed').classList.toggle('hide',!b);
   count($('own'),$('cOwn'));count($('name'),$('cName'));count($('breed'),$('cBreed'));
-  $('buy').disabled=!$('ok').checked;
-  $('done').classList.remove('show');
+  $('buy').disabled=!($('ok').checked&&photoImg&&emailOk());
 }
 $('f').addEventListener('input',render);$('f').addEventListener('change',render);
+
 $('file').addEventListener('change',e=>{
   const file=e.target.files&&e.target.files[0];if(!file)return;
   const url=URL.createObjectURL(file);const img=new Image();
   img.onload=()=>{
+    photoFile=file;photoImg=img;
     $('pPhoto').style.backgroundImage='url("'+url+'")';$('pPhoto').textContent='';
-    photoInfo=file.name+' ('+img.naturalWidth+'×'+img.naturalHeight+' px)';
-    $('fileInfo').textContent=photoInfo;
+    photoInfo=img.naturalWidth+'×'+img.naturalHeight+' px';
+    $('fileInfo').textContent=file.name+' ('+photoInfo+')';
     $('lowres').classList.toggle('hide',Math.min(img.naturalWidth,img.naturalHeight)>=1200);
+    render();
+  };
+  img.onerror=()=>{
+    photoFile=null;photoImg=null;
+    $('fileInfo').textContent='Fotot kunde inte läsas. Välj en JPG- eller PNG-bild.';
+    render();
   };
   img.src=url;
 });
-$('f').addEventListener('submit',e=>{
-  e.preventDefault();if(!$('ok').checked)return;
-  const st={a:'Rektangel',b:'Cirkel',c:'Båge'}[pick('style')]+' · '+BG.find(x=>x[0]===pick('bg'))[1]+' bakgrund · ram: '+FR.find(x=>x[0]===pick('fr'))[1];
-  const rows=[['Stil',st],['Foto',photoInfo],['Text överst',topText()||'(ingen)'],['Namn',$('showName').checked?($('name').value||'(tomt)'):'(inget namn)'],['Rad under',$('showName').checked?($('breed').value||'(ingen)'):'–'],['Storlek','30×40 cm'],['Pris',$('pPrice').textContent],['Textstorlek',{'0.8':'Liten','1':'Mellan','1.2':'Stor'}[document.querySelector('input[name=ts]:checked').value]]];
-  const dl=$('sum');dl.textContent='';
-  rows.forEach(([k,v])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;dd.style.margin='0';dl.append(dt,dd)});
-  $('done').classList.add('show');$('done').scrollIntoView({behavior:'smooth',block:'nearest'});
+
+/* ---- Tryckfil: ritar tavlan i full upplösning utifrån förhandsvisningen ---- */
+function rel(el){const p=poster.getBoundingClientRect(),r=el.getBoundingClientRect();return{x:r.left-p.left,y:r.top-p.top,w:r.width,h:r.height}}
+const visible=el=>el.getClientRects().length>0&&getComputedStyle(el).display!=='none';
+function drawText(ctx,el,k){
+  if(!visible(el))return;
+  let text=el.textContent;if(!text)return;
+  const cs=getComputedStyle(el);
+  if(cs.textTransform==='uppercase')text=text.toLocaleUpperCase('sv-SE');
+  const size=parseFloat(cs.fontSize)*k;
+  ctx.font=cs.fontStyle+' '+cs.fontWeight+' '+size+'px '+cs.fontFamily;
+  ctx.fillStyle=cs.color;ctx.textBaseline='middle';ctx.textAlign='left';
+  const ls=(parseFloat(cs.letterSpacing)||0)*k;
+  const chars=[...text];
+  const widths=chars.map(ch=>ctx.measureText(ch).width);
+  const total=widths.reduce((a,b)=>a+b,0)+ls*(chars.length-1);
+  const r=rel(el);
+  let x=(r.x+r.w/2)*k-total/2;const y=(r.y+r.h/2)*k;
+  if(!ls){ctx.fillText(text,x,y);return}
+  chars.forEach((ch,i)=>{ctx.fillText(ch,x,y);x+=widths[i]+ls});
+}
+async function makePrintFile(){
+  await Promise.all(['400 40px Fraunces','italic 400 40px Fraunces','500 40px Inter'].map(f=>document.fonts.load(f).catch(()=>{})));
+  await document.fonts.ready;
+  const pw=poster.getBoundingClientRect().width,k=PRINT_W/pw,cq=PRINT_W/100;
+  const cv=document.createElement('canvas');cv.width=PRINT_W;cv.height=PRINT_H;
+  const ctx=cv.getContext('2d');
+  const pcs=getComputedStyle(poster);
+  ctx.fillStyle=pcs.backgroundColor;ctx.fillRect(0,0,PRINT_W,PRINT_H);
+  const st=pick('style');
+  if(st==='c'){
+    const r=rel($('pIn')),lw=0.3*cq;
+    ctx.strokeStyle=pcs.getPropertyValue('--pacc').trim();ctx.lineWidth=lw;
+    ctx.strokeRect(r.x*k+lw/2,r.y*k+lw/2,r.w*k-lw,r.h*k-lw);
+  }
+  const pr=rel($('pPhoto'));const x=pr.x*k,y=pr.y*k,w=pr.w*k,h=pr.h*k;
+  if(st==='b'){
+    ctx.fillStyle=pcs.getPropertyValue('--ring').trim();
+    ctx.beginPath();ctx.arc(x+w/2,y+h/2,w/2+3.5*cq,0,Math.PI*2);ctx.fill();
+  }
+  ctx.save();ctx.beginPath();
+  if(st==='b'){ctx.arc(x+w/2,y+h/2,w/2,0,Math.PI*2)}
+  else if(st==='c'){const rr=Math.min(30*cq,w/2);ctx.moveTo(x,y+h);ctx.lineTo(x,y+rr);ctx.arcTo(x,y,x+rr,y,rr);ctx.lineTo(x+w-rr,y);ctx.arcTo(x+w,y,x+w,y+rr,rr);ctx.lineTo(x+w,y+h);ctx.closePath()}
+  else{ctx.rect(x,y,w,h)}
+  ctx.clip();
+  const iw=photoImg.naturalWidth,ih=photoImg.naturalHeight,s=Math.max(w/iw,h/ih),sw2=w/s,sh2=h/s;
+  ctx.imageSmoothingQuality='high';
+  ctx.drawImage(photoImg,(iw-sw2)/2,(ih-sh2)/2,sw2,sh2,x,y,w,h);
+  ctx.restore();
+  drawText(ctx,$('pTop'),k);drawText(ctx,$('pName'),k);drawText(ctx,$('pBreed'),k);
+  const ru=$('pRule');
+  if(visible(ru)){const r=rel(ru);ctx.fillStyle=getComputedStyle(ru).backgroundColor;ctx.fillRect(r.x*k,r.y*k,r.w*k,Math.max(r.h*k,2))}
+  return new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error('Kunde inte skapa tryckfilen')),'image/jpeg',0.93));
+}
+
+/* ---- Supabase ---- */
+const H={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY};
+async function upload(path,blob,type){
+  const r=await fetch(SB_URL+'/storage/v1/object/'+BUCKET+'/'+path,{method:'POST',headers:{...H,'Content-Type':type,'x-upsert':'false'},body:blob});
+  if(!r.ok)throw new Error('Uppladdning misslyckades ('+r.status+')');
+}
+async function saveOrder(row){
+  const r=await fetch(SB_URL+'/rest/v1/tass_orders',{method:'POST',headers:{...H,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)});
+  if(!r.ok)throw new Error('Ordern kunde inte sparas ('+r.status+')');
+}
+function status(msg,err){const s=$('status');s.textContent=msg;s.classList.remove('hide');s.classList.toggle('err',!!err)}
+
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!photoImg){status('Välj ett foto först.',true);return}
+  if(!emailOk()){status('Skriv en giltig e-postadress.',true);return}
+  if(!$('ok').checked)return;
+  const framed=pick('fr')!=='none';
+  const link=framed?STRIPE_RAM:STRIPE_POSTER;
+  if(!link.startsWith('https://')){status('Betalningen är inte aktiverad än. Försök igen senare.',true);return}
+  const btn=$('buy');btn.disabled=true;
+  try{
+    const id=crypto.randomUUID();
+    const t=(photoFile.type||'image/jpeg').toLowerCase();
+    const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/heic':'heic','image/heif':'heif'}[t];
+    if(!ext)throw new Error('Fotoformatet stöds inte. Välj en JPG- eller PNG-bild.');
+    status('Laddar upp ditt foto …');
+    await upload(id+'/foto.'+ext,photoFile,t);
+    status('Skapar tryckfilen …');
+    const print=await makePrintFile();
+    await upload(id+'/tryckfil.jpg',print,'image/jpeg');
+    status('Sparar beställningen …');
+    const show=$('showName').checked;
+    await saveOrder({
+      id,produkt:framed?'inramad':'poster',
+      stil:STYLE[pick('style')],
+      bakgrund:BG.find(x=>x[0]===pick('bg'))[1],
+      ram:FR.find(x=>x[0]===pick('fr'))[1],
+      topptext:topText()||null,
+      namn:show?($('name').value.trim()||null):null,
+      rad_under:show?($('breed').value.trim()||null):null,
+      textstorlek:TS[pick('ts')],
+      kund_epost:$('email').value.trim(),
+      foto_path:id+'/foto.'+ext,
+      tryckfil_path:id+'/tryckfil.jpg',
+      foto_info:photoInfo
+    });
+    const nr=id.slice(0,8).toUpperCase();
+    try{localStorage.setItem('tass_order',nr)}catch(_){}
+    status('Klart! Du skickas nu till betalningen (order '+nr+') …');
+    location.href=link+'?client_reference_id='+encodeURIComponent(id)+'&prefilled_email='+encodeURIComponent($('email').value.trim());
+  }catch(err){
+    status((err&&err.message?err.message:'Något gick fel')+'. Ingenting har dragits. Försök igen eller mejla epicflax80@gmail.com.',true);
+    btn.disabled=false;
+  }
 });
 render();
 }
