@@ -375,6 +375,12 @@ async function makePrintFile(){
   return new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error('Kunde inte skapa tryckfilen')),'image/jpeg',0.93));
 }
 
+function uuid(){
+  if(window.crypto&&crypto.randomUUID){try{return crypto.randomUUID()}catch(_){}}
+  const r=crypto.getRandomValues(new Uint8Array(16));r[6]=(r[6]&15)|64;r[8]=(r[8]&63)|128;
+  const h=[...r].map(x=>x.toString(16).padStart(2,'0')).join('');
+  return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);
+}
 /* ---- Supabase ---- */
 const H={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY};
 async function upload(path,blob,type){
@@ -397,7 +403,7 @@ $('f').addEventListener('submit',async e=>{
   if(!link.startsWith('https://')){status('Betalningen är inte aktiverad än. Försök igen senare.',true);return}
   const btn=$('buy');btn.disabled=true;
   try{
-    const id=crypto.randomUUID();
+    const id=uuid();
     const t=(photoFile.type||'image/jpeg').toLowerCase();
     const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/heic':'heic','image/heif':'heif'}[t];
     if(!ext)throw new Error('Fotoformatet stöds inte. Välj en JPG- eller PNG-bild.');
