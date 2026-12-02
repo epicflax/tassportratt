@@ -169,18 +169,37 @@ a{color:var(--acc)}
  .steps2{grid-template-columns:minmax(0,1fr)}
  .gal{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* ---- Jultema ---- */
+.julbar{background:linear-gradient(90deg,#7d1d1d,#a3282a 50%,#7d1d1d);color:#fff6ea;text-align:center;font:500 15px/1.35 Inter,sans-serif;padding:9px 16px;letter-spacing:.01em}
+.julbar b{color:#ffd98a;font-weight:600}
+.julbar .tree{display:inline-block;margin-right:6px}
+.hero2 .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff6ea;border:1px solid #e3c7a8;color:#8e2424;font:600 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:999px;margin:0 0 18px;box-shadow:0 4px 12px -6px rgba(120,40,20,.35)}
+.hero2 .snow{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.hero2 .snow i{position:absolute;top:-12px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.85;box-shadow:0 0 6px rgba(255,255,255,.9);animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(30px,700px,0)}}
+@media (prefers-reduced-motion:reduce){.hero2 .snow{display:none}}
+.hero2 .lights{position:absolute;left:0;right:0;bottom:40px;height:22px;z-index:1;pointer-events:none;background:radial-gradient(circle at 50% 70%,#ffd36b 0 3.5px,rgba(255,200,90,.45) 4px,transparent 9px) 0 0/56px 22px repeat-x, radial-gradient(circle at 50% 70%,#ff6b5a 0 3.5px,rgba(255,110,90,.4) 4px,transparent 9px) 28px 0/56px 22px repeat-x}
+.hero2 .lights::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;border-bottom:1.5px solid rgba(60,35,18,.55);border-radius:0 0 50% 50%/0 0 100% 100%}
+.hero2 .frame2 .bow{position:absolute;top:-22px;right:-18px;width:74px;height:74px;transform:rotate(14deg);filter:drop-shadow(0 4px 6px rgba(60,10,5,.4))}
+.hero2 .frame2 .tag{position:absolute;left:-16px;bottom:-16px;background:#8e2424;color:#fff6ea;font:600 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px 6px 16px;border-radius:3px;transform:rotate(-6deg);box-shadow:0 6px 12px -4px rgba(60,10,5,.5)}
+.sec .dh span.jul{color:#8e2424}
+.julgran{display:block;margin:0 auto 6px;width:34px;height:34px}
+@media (max-width:760px){.julbar{font-size:13.5px}.hero2 .lights{display:none}.hero2 .frame2 .bow{width:54px;height:54px;top:-16px;right:-12px}.hero2 .frame2 .tag{display:none}}
 </style>
 </head>
 <body>
+<div class="julbar"><span class="tree">🎄</span>Årets mest personliga julklapp – beställ senast <b>15 december</b> för leverans före jul<span id="julDagar"></span></div>
 <nav class="nav2"><div class="wrap2">
 <a href="./" class="brand"><img src="logga.png" alt="Tassporträtt" width="210"></a>
 <div class="links"><a class="btn" href="#bestall">Beställ din tavla</a><a href="#sa-funkar-det">Så funkar det</a><a href="#inspiration">Inspiration</a><a href="#fragor">Frågor &amp; svar</a><a href="villkor.html">Köpvillkor</a></div>
 </div></nav>
 <section class="hero2">
 <div class="hphoto" role="img" aria-label="Fransk bulldoggen Ior"></div>
-<div class="frame2"><img src="stil-bage.jpg" alt="Tavla med Ior i stilen Båge: Bästa vän sedan 2022"></div>
-<div class="shelf"></div>
+<div class="frame2"><svg class="bow" viewBox="0 0 80 80" aria-hidden="true"><path d="M40 40C26 22 8 24 10 36s20 10 30 4z" fill="#b3282b"/><path d="M40 40c14-18 32-16 30-4s-20 10-30 4z" fill="#b3282b"/><path d="M40 40c-4 12-14 26-20 34l8-2 4 6c4-10 8-24 8-38z" fill="#8e1e21"/><path d="M40 40c4 12 14 26 20 34l-8-2-4 6c-4-10-8-24-8-38z" fill="#8e1e21"/><path d="M40 40C30 30 18 28 16 34" stroke="#7a1719" stroke-width="2" fill="none"/><path d="M40 40c10-10 22-12 24-6" stroke="#7a1719" stroke-width="2" fill="none"/><circle cx="40" cy="40" r="7" fill="#c9393b"/></svg><span class="tag">Perfekt julklapp</span><img src="stil-bage.jpg" alt="Tavla med Ior i stilen Båge: Bästa vän sedan 2022"></div>
+<div class="snow" aria-hidden="true"></div><div class="lights" aria-hidden="true"></div><div class="shelf"></div>
 <div class="txt"><div>
+<p class="eyebrow">❄ Julklappen som berör</p>
 <h1>Min bästa vän – för alltid på tavla</h1>
 <p class="lead">Personliga porträtt på din hund eller katt – stilrent, tidlöst och med känsla.</p>
 <ul class="checks"><li>Ditt eget foto</li><li>Flera stilar och färger</li><li>Med eller utan ram</li><li>Fri frakt i Sverige</li></ul>
@@ -527,6 +546,11 @@ document.querySelectorAll('.gal button').forEach(b=>b.addEventListener('click',(
 }));
 render();
 }
+
+(function(){try{
+const sn=document.querySelector('.hero2 .snow');if(sn){for(let i=0;i<38;i++){const f=document.createElement('i');const z=2+Math.random()*6;f.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;opacity:${.45+Math.random()*.5};animation-duration:${9+Math.random()*12}s;animation-delay:${-Math.random()*20}s`;sn.appendChild(f);}}
+const d=document.getElementById('julDagar');if(d){const now=new Date();const end=new Date(now.getFullYear(),11,15,23,59);const n=Math.ceil((end-now)/864e5);if(n>1)d.textContent=` · ${n} dagar kvar`;else if(n===1)d.textContent=' · sista dagen idag!';else document.querySelector('.julbar').innerHTML='🎄 Tack för i år! Beställningar nu levereras efter jul.';}
+}catch(e){}})();
 </script>
 </body>
 </html>
