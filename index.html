@@ -262,9 +262,55 @@ body{background:#f6efe5}
 #gkMsg.ok{color:#2f6b3f;font-weight:600}#gkMsg.err{color:var(--acc)}
 #gkAdr{display:grid;gap:8px}#gkAdr.hide{display:none}
 .gkpil{display:inline-block;margin-top:6px;font-size:14px}
+
+/* ---- Jul v3 (enligt Jimmies skiss 3 dec) ---- */
+.nav3{background:#1f3a29}
+.hero3 h1{position:relative;z-index:2;max-width:640px;font:600 clamp(32px,3.6vw,50px)/1.08 Fraunces,serif;margin:0 0 6px;text-shadow:none}
+.ribbon{position:relative;display:inline;background:linear-gradient(#b8292d,#8e1e21);color:#fff8ee;padding:.12em .3em;line-height:1.5;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:4px;box-shadow:0 10px 24px -10px rgba(80,0,0,.8)}
+.ribbon .hjarta{display:inline-block;width:.8em;height:.8em;vertical-align:-.08em;fill:none;stroke:#fff8ee;stroke-width:2.2}
+.hero3 .lead{margin:18px 0 18px;max-width:480px}
+.hrow{display:flex;align-items:center;gap:clamp(18px,3vw,40px);flex-wrap:wrap;margin:0 0 26px}
+.bock{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.bock li{display:flex;align-items:center;gap:10px;color:#f6ead9;font:500 16px Inter,sans-serif}
+.bock li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:#b8292d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.prislapp{position:relative;flex:none;width:136px;height:136px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fdf6e8,#efdcbc);box-shadow:0 14px 26px -12px rgba(0,0,0,.7),inset 0 0 0 3px #d9bf93;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-8deg);color:#7d1d1d;margin-top:14px}
+.prislapp .rosett{position:absolute;top:-22px;width:70px;height:35px}
+.prislapp .fr{font:italic 500 18px Fraunces,serif}
+.prislapp .kr{font:600 32px/1 Fraunces,serif}
+.prislapp .ff{font:italic 400 14px Fraunces,serif;color:#5a4537}
+.greencta{display:inline-flex;align-items:center;gap:12px;background:linear-gradient(#2c6a3c,#1d4f2b);color:#fff!important;text-decoration:none;font:600 clamp(17px,1.4vw,20px) Inter,sans-serif;padding:15px 32px;border-radius:999px;border:2px solid #e9d9b8;box-shadow:0 12px 26px -10px rgba(10,40,20,.9)}
+.greencta:hover{filter:brightness(1.1)}
+.trygg{background:#f8f0e4;border-bottom:1px solid #e6d6c0}
+.trygg ul{list-style:none;margin:0 auto;max-width:1240px;padding:16px max(4vw,16px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.trygg li{display:flex;align-items:center;justify-content:center;gap:12px;font:500 17px Fraunces,serif;color:#2a1a12;padding:4px 10px}
+.trygg li+li{border-left:1px solid #d8c4a8}
+.trygg svg{width:30px;height:30px;flex:none;stroke:#2a1a12;fill:none;stroke-width:1.5}
+.trygg svg.flagga{width:30px;height:19px;stroke:none;border-radius:2px}
+.rubrik{color:#1f3a29;gap:18px}
+.jkvist{width:clamp(70px,10vw,130px);height:auto}.jkvist.hoger{transform:scaleX(-1)}
+.ingress small{display:block;margin-top:6px;font-size:14px;color:#6b5d53}
+.kort{background:linear-gradient(#3a2418,#24150e)!important;padding:26px 16px 46px!important;border-radius:16px!important;overflow:visible}
+.kort.pop{outline:2px solid #c99a46}
+.kort .guld{width:80%!important;box-shadow:0 0 0 7px #6b4421,0 0 0 9px #3a2312,0 18px 28px -10px rgba(0,0,0,.8)!important;margin-bottom:22px}
+.kort .namn{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);background:linear-gradient(#b8292d,#8e1e21);color:#fff8ee;font:600 20px Fraunces,serif;padding:6px 30px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 16px -8px rgba(80,0,0,.8)}
+.kort .pris{color:#f3dfc0!important}.kort .pris .ram{color:#d9c3a3!important}
+.kort .under{color:#cdb79a}
+.kort .badge{background:#c99a46;color:#2a1a12}
+.gal3{row-gap:46px}
+@media (max-width:900px){.trygg ul{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px}.trygg li:nth-child(3){border-left:0}}
+@media (max-width:760px){
+ .hero3 h1{margin-top:-40px;font-size:30px}
+ .hrow{gap:16px;flex-wrap:nowrap}.bock li{font-size:15px}
+ .prislapp{width:108px;height:108px}.prislapp .kr{font-size:25px}.prislapp .fr{font-size:15px}.prislapp .ff{font-size:12px}.prislapp .rosett{width:56px;top:-18px}
+ .greencta{width:100%;justify-content:center}
+ .trygg li{font-size:15px;justify-content:flex-start;gap:8px}.trygg svg{width:24px;height:24px}
+ .kort .namn{font-size:17px;padding:5px 20px}
+ .jkvist{display:none}
+}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="kvist" viewBox="0 0 120 40"><path d="M4 22C30 18 60 18 116 20" stroke="#2f5a2c" stroke-width="2.5" fill="none"/><g fill="#3f7a35"><path d="M20 21l-8-9 12 5zM20 21l-8 9 12-5zM38 20l-7-10 11 6zM38 20l-7 10 11-6zM56 20l-6-10 10 6zM56 20l-6 10 10-6zM90 20l6-10-10 6zM90 20l6 10-10-6zM106 20l7-9-11 5zM106 20l7 9-11-5z"/></g><path d="M66 14c-6-6-14-3-11 2 2 3 8 2 11-2zM74 14c6-6 14-3 11 2-2 3-8 2-11-2z" fill="#b3262b"/><circle cx="70" cy="15" r="3" fill="#8e1e21"/><circle cx="66" cy="25" r="4" fill="#c1272d"/><circle cx="75" cy="26" r="4" fill="#c1272d"/></symbol></svg>
 <div class="julbar"><span class="tree">🎄</span>Beställ senast <b>15 december</b> för leverans före jul<span id="julDagar"></span></div>
 <nav class="nav3"><div class="wrap2">
 <a href="./" class="brand"><img src="logga.png" alt="Tassporträtt" width="200"></a>
@@ -273,18 +319,28 @@ body{background:#f6efe5}
 <section class="hero3">
 <div class="snow" aria-hidden="true"></div>
 <div class="txt">
-<h1>Ge bort ett personligt Tassporträtt <em>i julklapp<svg class="swoosh" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14C70 4 190 2 296 9" stroke="#c1272d" stroke-width="5" fill="none" stroke-linecap="round"/></svg></em><svg class="gift" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="20" width="34" height="22" rx="2"/><rect x="4" y="13" width="40" height="8" rx="2"/><path d="M24 13v29M24 13c-4-8-14-8-12-2 1 3 8 2 12 2zM24 13c4-8 14-8 12-2-1 3-8 2-12 2z"/></svg></h1>
-<p class="lead">En tavla med ditt eget foto på din bästa vän – den perfekta julklappen till djurälskaren.</p>
-<a class="redcta" href="#bestall">Skapa din tavla <span aria-hidden="true">→</span></a>
-<ul class="hicons"><li><svg viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><ellipse cx="5.6" cy="10" rx="2.2" ry="3"/><ellipse cx="9.6" cy="5.4" rx="2.1" ry="3"/><ellipse cx="14.4" cy="5.4" rx="2.1" ry="3"/><ellipse cx="18.4" cy="10" rx="2.2" ry="3"/></svg>Ditt eget foto</li><li><svg viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 9h4l3 3v4h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Fri frakt i Sverige</li><li><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>En gåva som berör</li></ul>
+<h1><span class="ribbon">Ge bort ett personligt tassporträtt i julklapp&nbsp;<svg class="hjarta" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span></h1>
+<p class="lead">Förvandla ditt husdjurs foto till en personlig tavla – en unik och kärleksfull julklapp som varar för alltid.</p>
+<div class="hrow">
+<ul class="bock"><li>Välj mellan fyra tidlösa stilar</li><li>Ditt eget foto – du ser tavlan direkt</li><li>Alltid fri frakt</li></ul>
+<div class="prislapp" aria-label="Från 449 kronor, fri frakt"><svg class="rosett" viewBox="0 0 80 40" aria-hidden="true"><path d="M40 20C28 4 8 4 10 16c1 7 18 6 30 4zM40 20C52 4 72 4 70 16c-1 7-18 6-30 4z" fill="#b3262b"/><path d="M40 20l-10 18M40 20l10 18" stroke="#8e1e21" stroke-width="5" stroke-linecap="round"/><circle cx="40" cy="20" r="5" fill="#8e1e21"/></svg><span class="fr">Från</span><span class="kr">449 kr</span><span class="ff">– fri frakt –</span></div>
+</div>
+<a class="greencta" href="#bestall">Skapa din tavla <span aria-hidden="true">→</span></a>
+</div>
+</section>
+<div class="trygg"><ul>
+<li><svg viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 9h4l3 3v4h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Fri frakt</li>
+<li><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Personlig och unik</li>
+<li><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/></svg>Hög kvalitet</li>
+<li><svg class="flagga" viewBox="0 0 16 10" aria-hidden="true"><rect width="16" height="10" fill="#006aa7"/><rect x="5" width="2" height="10" fill="#fecc00"/><rect y="4" width="16" height="2" fill="#fecc00"/></svg>Svensk kundtjänst</li>
+</ul></div>
 </div>
 </section>
 <section class="styles3" id="inspiration">
 <img class="pine l" src="gran.svg" alt="" aria-hidden="true"><img class="pine r" src="gran.svg" alt="" aria-hidden="true">
 <div class="sec">
-<h2 class="rubrik">Välj ditt Tassporträtt <svg class="paw" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="32" rx="10" ry="8.5"/><ellipse cx="11" cy="20" rx="4.6" ry="6"/><ellipse cx="19" cy="11" rx="4.4" ry="6"/><ellipse cx="29" cy="11" rx="4.4" ry="6"/><ellipse cx="37" cy="20" rx="4.6" ry="6"/></svg></h2>
-<svg class="swoosh mid" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14C70 4 190 2 296 9" stroke="#c1272d" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
-<p class="ingress">Bilderna visar posterns utseende (30×40 cm, kraftigt matt papper). Vill du ha den färdig i ram väljer du det i beställningen.</p>
+<h2 class="rubrik"><svg class="jkvist" viewBox="0 0 120 40" aria-hidden="true"><use href="#kvist"/></svg>Våra stilar<svg class="jkvist hoger" viewBox="0 0 120 40" aria-hidden="true"><use href="#kvist"/></svg></h2>
+<p class="ingress">Välj den stil som passar dig och din bästa vän.<br><small>Poster 30×40 cm på kraftigt matt papper – eller färdig i ram. Bilderna är exempel.</small></p>
 <div class="gal3">
 <button type="button" data-style="c" data-bg="varmvit" class="kort pop"><span class="badge">Vår favorit</span><span class="guld"><img src="stil-bage.jpg" alt="Exempel i stilen Båge" loading="lazy" width="600" height="800"></span><span class="namn">Båge</span><span class="pris">Poster 449 kr<br><span class="ram">Med ram 949 kr</span></span><span class="under">Mjuk bågform</span></button>
 <button type="button" data-style="a" data-bg="sand" class="kort"><span class="guld"><img src="stil-rektangel.jpg" alt="Exempel i stilen Rektangel" loading="lazy" width="600" height="800"></span><span class="namn">Rektangel</span><span class="pris">Poster 449 kr<br><span class="ram">Med ram 949 kr</span></span><span class="under">Klassisk och tidlös</span></button>
@@ -292,7 +348,7 @@ body{background:#f6efe5}
 <button type="button" data-style="a" data-bg="svart" class="kort"><span class="guld"><img src="stil-mork.jpg" alt="Exempel i stilen Mörk" loading="lazy" width="600" height="800"></span><span class="namn">Mörk</span><span class="pris">Poster 449 kr<br><span class="ram">Med ram 949 kr</span></span><span class="under">Exklusiv känsla</span></button>
 </div>
 <div class="wish"><strong>Önskar du en annan storlek, färg eller något eget?</strong><br>Mejla <a href="mailto:epicflax80@gmail.com">epicflax80@gmail.com</a> så försöker vi lösa det tillsammans.</div>
-<div class="center"><a class="redcta" href="#bestall">Skapa ditt Tassporträtt nu <span aria-hidden="true">→</span></a></div>
+<div class="center"><a class="greencta" href="#bestall">Skapa ditt Tassporträtt nu <span aria-hidden="true">→</span></a></div>
 </div>
 </section>
 <section class="sec" id="sa-funkar-det">
