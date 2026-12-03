@@ -5,32 +5,97 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tack för din beställning – Tassporträtt</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light}
 body{margin:0;background:#f3eee6;color:#2a211c;font:17px/1.6 Inter,system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box}
-.card{background:#fffdf9;border:1px solid #ddd2c4;border-radius:18px;padding:clamp(24px,5vw,44px);max-width:560px}
+.card{background:#fffdf9;border:1px solid #ddd2c4;border-radius:18px;padding:clamp(24px,5vw,44px);max-width:620px;width:100%}
 h1{font:500 clamp(28px,4vw,38px)/1.1 Fraunces,serif;margin:0 0 12px}
 .nr{display:inline-block;background:#f3eee6;border-radius:8px;padding:2px 10px;font-weight:600;letter-spacing:.05em}
 ol{padding-left:20px;margin:16px 0}
 a{color:#a24a28}
 .small{font-size:14px;color:#6b5d53}
+.hide{display:none!important}
+#gcBild{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 10px 30px -12px rgba(40,20,10,.35);margin:16px 0}
+.knappar{display:flex;gap:10px;flex-wrap:wrap}
+.knapp{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer;border:0}
+.knapp.p{background:linear-gradient(#c3302f,#981d21);color:#fff}
+.knapp.s{background:none;border:1.5px solid #a24a28;color:#a24a28}
+.kod{font:600 20px ui-monospace,Menlo,monospace;letter-spacing:.12em;color:#7d1d1d}
+@media print{body{background:#fff;padding:0;display:block}.card{border:0;padding:0;max-width:none}.card>*:not(#gc){display:none!important}#gc>*:not(#gcBild){display:none!important}#gcBild{box-shadow:none;border-radius:0}}
 </style>
 </head>
 <body>
 <div class="card">
+<div id="vanlig">
 <h1>Tack för din beställning!</h1>
 <p id="nrRow" hidden>Ditt ordernummer: <span class="nr" id="nr"></span></p>
-<p>Betalningen är klar och du får ett kvitto på mejlen.</p>
+<p id="betalt">Betalningen är klar och du får ett kvitto på mejlen.</p>
 <ol>
 <li>Vi går igenom ditt foto och din text.</li>
 <li>Tavlan trycks och skickas, normalt inom 3–7 arbetsdagar.</li>
 </ol>
 <p>Vill du ändra något? Mejla <a href="mailto:epicflax80@gmail.com">epicflax80@gmail.com</a> med ditt ordernummer inom 1 timme, sedan går ordern till tryck.</p>
+</div>
+<div id="gc" class="hide">
+<h1>Här är ditt presentkort!</h1>
+<p>Betalningen är klar och du får ett kvitto på mejlen. Ladda ner presentkortet nu och skriv ut det eller skicka det till mottagaren.</p>
+<img id="gcBild" alt="Ditt presentkort">
+<div class="knappar"><a class="knapp p" id="ladda" download="Tassportratt-presentkort.png">Ladda ner presentkortet</a><button class="knapp s" type="button" id="skriv">Skriv ut</button></div>
+<p class="small">Presentkortskod: <span class="kod" id="gcKod"></span><br>Spara koden. Har du tappat bort den? Mejla <a href="mailto:epicflax80@gmail.com">epicflax80@gmail.com</a> så hjälper vi dig.</p>
+</div>
 <p class="small"><a href="/">Tillbaka till Tassporträtt</a> · <a href="/villkor.html">Köpvillkor</a></p>
 </div>
 <script>
-try{const n=localStorage.getItem('tass_order');if(n){document.getElementById('nr').textContent=n;document.getElementById('nrRow').hidden=false}}catch(_){}
+{
+const q=new URLSearchParams(location.search);
+try{const n=localStorage.getItem('tass_order');if(n&&q.get('typ')!=='presentkort'){document.getElementById('nr').textContent=n;document.getElementById('nrRow').hidden=false}}catch(_){}
+if(q.get('inlost')==='1')document.getElementById('betalt').textContent='Ordern är betald med ditt presentkort. Du får en bekräftelse när tavlan skickas.';
+
+let g=null;try{g=JSON.parse(localStorage.getItem('tass_presentkort')||'null')}catch(_){}
+if(q.get('typ')==='presentkort'){
+  document.getElementById('vanlig').classList.add('hide');
+  document.getElementById('gc').classList.remove('hide');
+  if(!g||!g.kod){
+    document.getElementById('gc').innerHTML='<h1>Tack för ditt köp!</h1><p>Betalningen är klar. Vi kunde inte visa presentkortet i den här webbläsaren – mejla <a href="mailto:epicflax80@gmail.com">epicflax80@gmail.com</a> så skickar vi det till dig direkt.</p>';
+  }else{
+    document.getElementById('gcKod').textContent=g.kod;
+    rita(g).catch(()=>{});
+  }
+}
+function wrap(ctx,text,x,y,maxW,lh){
+  const ord=text.split(' ');let rad='',rader=[];
+  for(const o of ord){const t=rad?rad+' '+o:o;if(ctx.measureText(t).width>maxW&&rad){rader.push(rad);rad=o}else rad=t}
+  if(rad)rader.push(rad);rader.slice(0,3).forEach((r,i)=>ctx.fillText(r,x,y+i*lh));
+}
+async function rita(g){
+  try{await Promise.all([document.fonts.load('500 120px Fraunces'),document.fonts.load('italic 400 60px Fraunces'),document.fonts.load('600 40px Inter'),document.fonts.load('400 40px Inter')])}catch(_){}
+  const logo=await new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src='logga.png'});
+  const W=2000,H=1414,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.fillStyle='#fbf6ee';x.fillRect(0,0,W,H);
+  x.strokeStyle='#b8603e';x.lineWidth=10;x.strokeRect(40,40,W-80,H-80);
+  x.strokeStyle='#e2c9b6';x.lineWidth=3;x.strokeRect(70,70,W-140,H-140);
+  x.textAlign='center';
+  if(logo){const lw=760,lh=lw*logo.height/logo.width;x.drawImage(logo,(W-lw)/2,140,lw,lh)}
+  x.fillStyle='#7d1d1d';x.font='500 150px Fraunces, serif';x.fillText('Presentkort',W/2,470);
+  x.fillStyle='#5a4537';x.font='400 50px Inter, sans-serif';
+  x.fillText('En personlig husdjurstavla · '+(g.typ==='inramad'?'30×40 cm med ram':'poster 30×40 cm'),W/2,570);
+  x.fillStyle='#3a2a22';x.font='italic 400 62px Fraunces, serif';
+  const tf=[g.till&&'Till '+g.till,g.fran&&'från '+g.fran].filter(Boolean).join(', ');
+  let y=700;if(tf){x.fillText(tf,W/2,y);y+=90}
+  if(g.msg){x.font='italic 400 54px Fraunces, serif';wrap(x,'”'+g.msg+'”',W/2,y,1500,72);}
+  x.setLineDash([18,12]);x.strokeStyle='#b8603e';x.lineWidth=5;
+  const bw=980,bh=140,bx=(W-bw)/2,by=980;x.strokeRect(bx,by,bw,bh);x.setLineDash([]);
+  x.fillStyle='#7d1d1d';x.font='600 84px ui-monospace, Menlo, Consolas, monospace';x.fillText(g.kod,W/2,by+100);
+  x.fillStyle='#5a4537';x.font='400 44px Inter, sans-serif';
+  const d=g.giltig?new Date(g.giltig+'T12:00:00').toLocaleDateString('sv-SE',{day:'numeric',month:'long',year:'numeric'}):'';
+  x.fillText('Lös in på tassportratt.se – ladda upp ditt foto och skriv koden.',W/2,1215);
+  if(d)x.fillText('Giltigt till och med '+d+'.',W/2,1280);
+  const url=c.toDataURL('image/png');
+  document.getElementById('gcBild').src=url;document.getElementById('ladda').href=url;
+}
+document.getElementById('skriv').addEventListener('click',()=>window.print());
+}
 </script>
 </body>
 </html>

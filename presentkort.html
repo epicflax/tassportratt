@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentkort – Tassporträtt</title>
+<meta name="description" content="Ge bort ett presentkort på en personlig husdjurstavla. Mottagaren laddar upp sitt eget foto. Poster 449 kr, med ram 949 kr. Du får presentkortet direkt.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3eee6;--card:#fffdf9;--ink:#2a211c;--muted:#6b5d53;--line:#ddd2c4;--acc:#a24a28;--red:#a3282a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px max(5vw,16px);max-width:1100px;margin:auto}
+nav img{display:block;width:170px;height:auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:500}
+main{max-width:1100px;margin:auto;padding:8px max(5vw,16px) 56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+h1{font:500 clamp(32px,4.4vw,48px)/1.05 Fraunces,serif;margin:8px 0 10px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 22px;font-size:17px}
+.kort{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;position:sticky;top:16px}
+.gc{aspect-ratio:1.414;border-radius:12px;background:#fbf6ee;border:2px solid #b8603e;outline:6px solid #fbf6ee;outline-offset:-14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7% 8%;gap:4%;position:relative;overflow:hidden}
+.gc::before{content:"";position:absolute;inset:10px;border:1px solid #e2c9b6;border-radius:8px;pointer-events:none}
+.gc img{width:42%;height:auto}
+.gc .t{font:500 clamp(26px,4.4vw,40px)/1 Fraunces,serif;color:#7d1d1d}
+.gc .v{font-size:clamp(13px,1.6vw,16px);color:#5a4537}
+.gc .tf{font:italic 400 clamp(14px,1.7vw,18px)/1.3 Fraunces,serif;color:#3a2a22;min-height:1.3em}
+.gc .k{font:600 clamp(13px,1.7vw,17px) ui-monospace,Menlo,monospace;letter-spacing:.12em;border:1.5px dashed #b8603e;border-radius:8px;padding:4px 12px;color:#7d1d1d}
+.under{font-size:14px;color:var(--muted);margin:12px 0 0}
+form{display:grid;gap:20px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}
+legend,label.l{font-weight:600;font-size:15px;margin-bottom:2px;padding:0}
+.val{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.opt{display:block;cursor:pointer}.opt input{position:absolute;opacity:0}
+.opt span{display:flex;flex-direction:column;gap:2px;justify-content:center;min-height:84px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px}
+.opt b{font-size:16px}.opt small{color:var(--muted);font-size:14px}.opt em{font-style:normal;font:500 22px Fraunces,serif;color:var(--red)}
+.opt input:checked+span{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.opt input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+input[type=text],input[type=email],textarea{width:100%;font:16px Inter,sans-serif;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.hint{font-size:14px;color:var(--muted);margin:0}
+.count{font-size:13px;color:var(--muted);text-align:right}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--acc);flex:none}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px}
+.pris{font:500 30px Fraunces,serif}.pris small{display:block;font:14px Inter,sans-serif;color:var(--muted)}
+.cta{min-height:52px;padding:0 28px;border:0;border-radius:999px;background:linear-gradient(#c3302f,#981d21);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
+.cta:disabled{opacity:.45;cursor:not-allowed}
+.status{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px}
+.status.err{border-color:var(--acc);color:var(--acc)}
+.hide{display:none!important}
+.steg{list-style:none;padding:0;margin:0 0 6px;display:grid;gap:8px}
+.steg li{display:flex;gap:10px;align-items:flex-start}
+.steg span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#b08440;color:#fff;font:600 13px Inter,sans-serif;flex:none}
+a{color:var(--acc)}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}.kort{position:static}.gc{aspect-ratio:auto;padding:30px 22px;gap:10px}}
+@media(max-width:420px){.val,.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><a href="./"><img src="logga.png" alt="Tassporträtt"></a><a href="./#bestall">Beställ en tavla →</a></nav>
+<main>
+<section>
+<h1>Ge bort ett presentkort på en husdjurstavla</h1>
+<p class="lead">Mottagaren laddar själv upp sitt favoritfoto, väljer stil och text – och får en personlig tavla hem. Du får presentkortet direkt efter betalningen, klart att skriva ut eller skicka.</p>
+<ol class="steg">
+<li><span>1</span><div>Välj presentkort och skriv en hälsning.</div></li>
+<li><span>2</span><div>Betala – presentkortet visas direkt och kan laddas ner.</div></li>
+<li><span>3</span><div>Mottagaren löser in koden på tassportratt.se. Giltigt i 12 månader.</div></li>
+</ol>
+<form id="f" novalidate>
+<fieldset>
+<legend>Välj presentkort</legend>
+<div class="val">
+<label class="opt"><input type="radio" name="typ" value="poster" checked><span><b>Poster 30×40 cm</b><em>449 kr</em><small>Fri frakt</small></span></label>
+<label class="opt"><input type="radio" name="typ" value="inramad"><span><b>Tavla med ram</b><em>949 kr</em><small>Färdig att hänga · fri frakt</small></span></label>
+</div>
+</fieldset>
+<fieldset>
+<legend>Hälsning på presentkortet (valfritt)</legend>
+<div class="row">
+<div><label class="l" for="till">Till</label><input type="text" id="till" maxlength="30" placeholder="t.ex. Mamma"></div>
+<div><label class="l" for="fran">Från</label><input type="text" id="fran" maxlength="30" placeholder="t.ex. Anna"></div>
+</div>
+<label class="l" for="msg">Hälsning</label><textarea id="msg" maxlength="80" placeholder="t.ex. God jul! Nu får Otto hänga på väggen."></textarea>
+<div class="count" id="cMsg">0/80</div>
+</fieldset>
+<fieldset>
+<legend>Din e-post</legend>
+<input type="email" id="email" autocomplete="email" placeholder="namn@exempel.se" aria-label="Din e-post">
+<p class="hint">Hit skickar vi kvittot. Spara presentkortet när det visas efter betalningen.</p>
+</fieldset>
+<label class="check"><input type="checkbox" id="ok"> Jag har läst <a href="villkor.html#presentkort">villkoren för presentkort</a>.</label>
+<div class="buy">
+<div class="pris" id="pris">449 kr<small>Presentkort · poster 30×40 cm</small></div>
+<button class="cta" id="buy" type="submit" disabled>Köp presentkort</button>
+</div>
+<div class="status hide" id="status" role="status" aria-live="polite"></div>
+</form>
+</section>
+<aside class="kort" aria-label="Förhandsvisning av presentkortet">
+<div class="gc">
+<img src="logga.png" alt="Tassporträtt">
+<div class="t">Presentkort</div>
+<div class="v" id="gv">En personlig husdjurstavla · poster 30×40 cm</div>
+<div class="tf" id="gtf">Till … från …</div>
+<div class="k">XXXX-XXXX-XXXX</div>
+</div>
+<p class="under">Så här ser presentkortet ut. Koden skapas när du betalar.</p>
+</aside>
+</main>
+<script>
+{
+const SB_URL='https://dcguvovrmsauvroeozak.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRjZ3V2b3ZybXNhdXZyb2VvemFrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM0MDcxNzUsImV4cCI6MjEwODk4MzE3NX0.MDVHdP8QKXutN3Yz5uLOHXztUKf0iZfR5-TRpib6ouM';
+const LINK={poster:'https://buy.stripe.com/8x2dR9gOa42HfTKc1O5Rm02',inramad:'https://buy.stripe.com/dRmaEX8hEczd6ja8PC5Rm03'};
+const $=id=>document.getElementById(id);
+const typ=()=>document.querySelector('input[name=typ]:checked').value;
+const emailOk=()=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('email').value.trim());
+function render(){
+  const t=typ();
+  $('pris').innerHTML=(t==='inramad'?'949 kr':'449 kr')+'<small>Presentkort · '+(t==='inramad'?'tavla med ram':'poster 30×40 cm')+'</small>';
+  $('gv').textContent='En personlig husdjurstavla · '+(t==='inramad'?'30×40 cm med ram':'poster 30×40 cm');
+  const ti=$('till').value.trim(),fr=$('fran').value.trim(),m=$('msg').value.trim();
+  $('gtf').textContent=[ti&&'Till '+ti,fr&&'från '+fr].filter(Boolean).join(', ')+(m?(ti||fr?' – ':'')+'”'+m+'”':'')||'Till … från …';
+  $('cMsg').textContent=$('msg').value.length+'/80';
+  $('buy').disabled=!($('ok').checked&&emailOk());
+}
+$('f').addEventListener('input',render);$('f').addEventListener('change',render);
+function uuid(){
+  if(window.crypto&&crypto.randomUUID){try{return crypto.randomUUID()}catch(_){}}
+  const r=crypto.getRandomValues(new Uint8Array(16));r[6]=(r[6]&15)|64;r[8]=(r[8]&63)|128;
+  const h=[...r].map(x=>x.toString(16).padStart(2,'0')).join('');
+  return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);
+}
+function kod(){
+  const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(12));
+  let s='';r.forEach((b,i)=>{s+=A[b%32];if(i===3||i===7)s+='-'});return s;
+}
+function status(msg,err){const s=$('status');s.textContent=msg;s.classList.remove('hide');s.classList.toggle('err',!!err)}
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!emailOk()){status('Skriv en giltig e-postadress.',true);return}
+  if(!$('ok').checked)return;
+  const t=typ(),link=LINK[t];
+  if(!link.startsWith('https://')){status('Presentkort går inte att köpa riktigt än. Försök igen senare.',true);return}
+  $('buy').disabled=true;
+  try{
+    const id=uuid(),k=kod(),epost=$('email').value.trim();
+    status('Skapar presentkortet …');
+    const r=await fetch(SB_URL+'/rest/v1/tass_orders',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},
+      body:JSON.stringify({id,produkt:'presentkort-'+t,presentkort_kod:k,kund_epost:epost,foto_path:id+'/presentkort',namn:$('till').value.trim()||null,rad_under:$('fran').value.trim()||null,topptext:$('msg').value.trim()||null})});
+    if(!r.ok)throw new Error('Presentkortet kunde inte sparas ('+r.status+')');
+    const giltig=new Date();giltig.setFullYear(giltig.getFullYear()+1);
+    try{localStorage.setItem('tass_presentkort',JSON.stringify({kod:k,typ:t,till:$('till').value.trim(),fran:$('fran').value.trim(),msg:$('msg').value.trim(),giltig:giltig.toISOString().slice(0,10)}))}catch(_){}
+    status('Du skickas nu till betalningen …');
+    location.href=link+'?client_reference_id='+encodeURIComponent(id)+'&prefilled_email='+encodeURIComponent(epost);
+  }catch(err){status((err&&err.message?err.message:'Något gick fel')+'. Ingenting har dragits. Försök igen eller mejla epicflax80@gmail.com.',true);$('buy').disabled=false}
+});
+render();
+}
+</script>
+</body>
+</html>

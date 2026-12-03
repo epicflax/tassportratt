@@ -253,13 +253,22 @@ body{background:#f6efe5}
 }
 .kort .guld{background:none!important;padding:0!important;width:72%!important;box-shadow:0 1px 2px rgba(0,0,0,.18),0 16px 24px -14px rgba(40,20,5,.55)!important}
 .kort .pris{text-align:center;line-height:1.4}.kort .pris .ram{color:#5a4537;font-weight:500}
+.gk{border:1.5px dashed var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
+.gk summary{cursor:pointer;font-weight:600;font-size:15px;min-height:28px}
+.gkin{display:grid;gap:8px;margin-top:10px}
+.gkrad{display:flex;gap:8px}.gkrad input{text-transform:uppercase;letter-spacing:.08em}
+.gkbtn{min-height:46px;padding:0 18px;border-radius:10px;border:1.5px solid var(--acc);background:none;color:var(--acc);font:600 15px Inter,sans-serif;cursor:pointer;flex:none}
+.gklank{background:none;border:0;color:var(--muted);text-decoration:underline;font:14px Inter,sans-serif;justify-self:start;padding:6px 0;cursor:pointer}
+#gkMsg.ok{color:#2f6b3f;font-weight:600}#gkMsg.err{color:var(--acc)}
+#gkAdr{display:grid;gap:8px}#gkAdr.hide{display:none}
+.gkpil{display:inline-block;margin-top:6px;font-size:14px}
 </style>
 </head>
 <body>
 <div class="julbar"><span class="tree">🎄</span>Beställ senast <b>15 december</b> för leverans före jul<span id="julDagar"></span></div>
 <nav class="nav3"><div class="wrap2">
 <a href="./" class="brand"><img src="logga.png" alt="Tassporträtt" width="200"></a>
-<div class="links"><a href="#sa-funkar-det">Så funkar det</a><a href="#inspiration">Stilar</a><a href="#fragor">Frågor &amp; svar</a><a href="villkor.html">Köpvillkor</a><a class="btn" href="#bestall">Beställ din tavla</a></div>
+<div class="links"><a href="#sa-funkar-det">Så funkar det</a><a href="#inspiration">Stilar</a><a href="presentkort.html">Presentkort</a><a href="#fragor">Frågor &amp; svar</a><a href="villkor.html">Köpvillkor</a><a class="btn" href="#bestall">Beställ din tavla</a></div>
 </div></nav>
 <section class="hero3">
 <div class="snow" aria-hidden="true"></div>
@@ -385,6 +394,23 @@ body{background:#f6efe5}
 <p class="hint">Hit skickar vi orderbekräftelsen.</p>
 </fieldset>
 
+<details class="gk" id="gkBox">
+<summary>Har du ett presentkort?</summary>
+<div class="gkin">
+<label class="l" for="gkKod">Presentkortskod</label>
+<div class="gkrad"><input type="text" id="gkKod" placeholder="ABCD-EFGH-JKLM" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" class="gkbtn" id="gkKolla">Använd</button></div>
+<p class="hint" id="gkMsg" role="status" aria-live="polite"></p>
+<div id="gkAdr" class="hide">
+<p class="hint">Eftersom du inte går via betalningen behöver vi leveransadressen här.</p>
+<label class="l" for="lNamn">Namn</label><input type="text" id="lNamn" maxlength="80" autocomplete="name">
+<label class="l" for="lAdr">Gatuadress</label><input type="text" id="lAdr" maxlength="120" autocomplete="street-address">
+<div class="row"><div><label class="l" for="lPnr">Postnummer</label><input type="text" id="lPnr" maxlength="6" inputmode="numeric" autocomplete="postal-code" placeholder="123 45"></div><div><label class="l" for="lOrt">Ort</label><input type="text" id="lOrt" maxlength="60" autocomplete="address-level2"></div></div>
+<label class="l" for="lTel">Telefon (för avisering)</label><input type="text" id="lTel" maxlength="30" inputmode="tel" autocomplete="tel">
+<button type="button" class="gklank" id="gkTaBort">Ta bort presentkortet</button>
+</div>
+</div>
+</details>
+
 <label class="check"><input type="checkbox" id="ok"> Jag har kontrollerat att namn, årtal och text är rättstavade. Tavlan trycks exakt som den ser ut. Den är personligt tillverkad, så <a href="villkor.html">ångerrätt gäller inte</a>.</label>
 
 <div class="buy">
@@ -401,6 +427,7 @@ body{background:#f6efe5}
 <details><summary>Vad kostar det?</summary><p>Poster 30×40 cm kostar 449 kr. Med ram, färdig att hänga, 949 kr. Frakt ingår.</p></details>
 <details><summary>Hur lång är leveranstiden?</summary><p>Normalt 3–7 arbetsdagar efter beställning. Beställ senast 15 december för leverans före jul.</p></details>
 <details><summary>Kan jag få en annan storlek eller färg?</summary><p>Just nu finns 30×40 cm med åtta bakgrundsfärger. Har du andra önskemål – en annan storlek, färg eller idé – mejla <a href="mailto:epicflax80@gmail.com">epicflax80@gmail.com</a> så försöker vi lösa det.</p></details>
+<details><summary>Kan jag ge bort ett presentkort?</summary><p>Ja! Köp ett <a href="presentkort.html">presentkort</a> på en poster (449 kr) eller en tavla med ram (949 kr). Du får ett presentkort att skriva ut eller skicka direkt. Mottagaren laddar själv upp sitt foto och löser in koden här på sidan. Giltigt i 12 månader – perfekt när julen närmar sig.</p></details>
 <details><summary>Fungerar det med katter också?</summary><p>Ja! Alla husdjur fungerar – hundar, katter, kaniner eller hästar.</p></details>
 <details><summary>Kan jag ångra mitt köp?</summary><p>Du kan ändra eller avbeställa kostnadsfritt inom 1 timme efter beställningen. Därefter går tavlan till tryck. Eftersom den är personligt tillverkad gäller ingen ångerrätt. Fel och transportskador ersätts alltid – se <a href="villkor.html">köpvillkoren</a>.</p></details>
 <details><summary>Vad händer med mitt foto?</summary><p>Fotot används bara för att trycka din tavla och raderas 90 dagar efter leverans.</p></details>
@@ -442,14 +469,24 @@ function topText(){
 }
 function count(inp,out){const n=inp.value.length,m=inp.maxLength;out.textContent=n+'/'+m;out.classList.toggle('over',n>=m)}
 const emailOk=()=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('email').value.trim());
+let gk=null; /* inlöst presentkort: {kod, typ} */
 function render(){
   poster.className='poster '+pick('style');
   const c=BG.find(x=>x[0]===pick('bg'));
   poster.style.setProperty('--pbg',c[2]);poster.style.setProperty('--pink',c[3]);poster.style.setProperty('--pacc',c[4]);poster.style.setProperty('--ring',c[5]);
   document.querySelector('.frame').className='frame f-'+pick('fr');
   const framed=pick('fr')!=='none';
-  $('pPrice').textContent=framed?'949 kr':'449 kr';
-  $('pSub').textContent=(framed?'30×40 cm med ram':'30×40 cm poster')+' · fri frakt inom Sverige';
+  if(gk&&!(gk.typ==='poster'&&framed)){
+    $('pPrice').textContent='0 kr';
+    $('pSub').textContent=(framed?'30×40 cm med ram':'30×40 cm poster')+' · betalas med presentkort';
+    $('buy').textContent='Beställ med presentkort';
+  }else{
+    $('pPrice').textContent=framed?'949 kr':'449 kr';
+    $('pSub').textContent=(framed?'30×40 cm med ram':'30×40 cm poster')+' · fri frakt inom Sverige';
+    $('buy').textContent='Gå till betalning';
+  }
+  if(gk&&gk.typ==='inramad'){const m=$('gkMsg');m.className=framed?'ok':'err';m.textContent=framed?'Presentkortet gäller: tavla 30×40 cm med ram. ✓':'Ditt presentkort gäller en tavla med ram. Välj en ram under Ram för att få ut hela värdet.'}
+  if(gk&&gk.typ==='poster'){const m=$('gkMsg');if(framed){m.className='err';m.textContent='Presentkortet gäller en poster. Välj ”Ingen ram” under Ram, eller mejla oss om du vill uppgradera till ram.'}else{m.className='ok';m.textContent='Presentkortet gäller: poster 30×40 cm. ✓'}}
   const ts=parseFloat(pick('ts'));
   const len=$('name').value.length;
   poster.style.setProperty('--ts',ts);
@@ -559,6 +596,35 @@ async function saveOrder(row){
 }
 function status(msg,err){const s=$('status');s.textContent=msg;s.classList.remove('hide');s.classList.toggle('err',!!err)}
 
+/* ---- Presentkort ---- */
+async function rpc(fn,args){
+  const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify(args)});
+  if(!r.ok)throw new Error('Kunde inte kontrollera presentkortet ('+r.status+')');
+  return r.json();
+}
+const GK_FEL={okand:'Vi hittar inget giltigt presentkort med den koden. Kontrollera stavningen.',anvand:'Presentkortet är redan använt.',utgangen:'Presentkortet har gått ut.',ram:'Presentkortet gäller en poster. Välj ”Ingen ram” under Ram, eller mejla oss om du vill uppgradera till ram.',order:'Något gick fel med beställningen. Försök igen.'};
+const normKod=s=>{const c=s.toUpperCase().replace(/[^A-Z0-9]/g,'');return c.length===12?c.slice(0,4)+'-'+c.slice(4,8)+'-'+c.slice(8):s.trim().toUpperCase()};
+$('gkKolla').addEventListener('click',async()=>{
+  const m=$('gkMsg'),kod=normKod($('gkKod').value);$('gkKod').value=kod;
+  if(!/^[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(kod)){m.className='err';m.textContent='Skriv koden som står på presentkortet, t.ex. ABCD-EFGH-JKLM.';return}
+  m.className='';m.textContent='Kontrollerar …';
+  try{
+    const r=await rpc('tass_kolla_presentkort',{p_kod:kod});
+    if(!r.ok){gk=null;$('gkAdr').classList.add('hide');m.className='err';m.textContent=GK_FEL[r.fel]||GK_FEL.okand;render();return}
+    gk={kod,typ:r.typ};$('gkAdr').classList.remove('hide');
+    m.className='ok';m.textContent='Presentkortet gäller: '+(r.typ==='inramad'?'tavla 30×40 cm med ram (eller poster).':'poster 30×40 cm.')+' ✓';
+    render();
+  }catch(e){m.className='err';m.textContent=e.message+'. Försök igen.'}
+});
+$('gkKod').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('gkKolla').click()}});
+$('gkTaBort').addEventListener('click',()=>{gk=null;$('gkKod').value='';$('gkMsg').textContent='';$('gkAdr').classList.add('hide');render()});
+function adress(){
+  const v={leverans_namn:$('lNamn').value.trim(),leverans_adress:$('lAdr').value.trim(),leverans_postnr:$('lPnr').value.trim(),leverans_ort:$('lOrt').value.trim(),telefon:$('lTel').value.trim()||null};
+  if(!v.leverans_namn||!v.leverans_adress||!v.leverans_ort)throw new Error('Fyll i namn, gatuadress och ort för leveransen');
+  if(!/^[0-9]{3} ?[0-9]{2}$/.test(v.leverans_postnr))throw new Error('Skriv postnumret som 123 45');
+  return v;
+}
+
 $('f').addEventListener('submit',async e=>{
   e.preventDefault();
   if(!photoImg){status('Välj ett foto först.',true);return}
@@ -567,6 +633,9 @@ $('f').addEventListener('submit',async e=>{
   const framed=pick('fr')!=='none';
   const link=framed?STRIPE_RAM:STRIPE_POSTER;
   if(!link.startsWith('https://')){status('Betalningen är inte aktiverad än. Försök igen senare.',true);return}
+  if(gk&&gk.typ==='poster'&&framed){status(GK_FEL.ram,true);return}
+  let adr=null;
+  if(gk){try{adr=adress()}catch(err){status(err.message+'.',true);return}}
   const btn=$('buy');btn.disabled=true;
   try{
     const id=uuid();
@@ -592,10 +661,19 @@ $('f').addEventListener('submit',async e=>{
       kund_epost:$('email').value.trim(),
       foto_path:id+'/foto.'+ext,
       tryckfil_path:id+'/tryckfil.jpg',
-      foto_info:photoInfo
+      foto_info:photoInfo,
+      ...(adr||{})
     });
     const nr=id.slice(0,8).toUpperCase();
     try{localStorage.setItem('tass_order',nr)}catch(_){}
+    if(gk){
+      status('Löser in presentkortet …');
+      const r=await rpc('tass_los_in_presentkort',{p_kod:gk.kod,p_order:id});
+      if(!r.ok)throw new Error((GK_FEL[r.fel]||GK_FEL.order).replace(/\.$/,''));
+      status('Klart! Din order '+nr+' är betald med presentkort.');
+      location.href='tack.html?inlost=1';
+      return;
+    }
     status('Klart! Du skickas nu till betalningen (order '+nr+') …');
     location.href=link+'?client_reference_id='+encodeURIComponent(id)+'&prefilled_email='+encodeURIComponent($('email').value.trim());
   }catch(err){
@@ -614,7 +692,7 @@ render();
 
 (function(){try{
 const sn=document.querySelector('.hero3 .snow');if(sn){for(let i=0;i<38;i++){const f=document.createElement('i');const z=2+Math.random()*6;f.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;opacity:${.45+Math.random()*.5};animation-duration:${9+Math.random()*12}s;animation-delay:${-Math.random()*20}s`;sn.appendChild(f);}}
-const d=document.getElementById('julDagar');if(d){const now=new Date();const end=new Date(now.getFullYear(),11,15,23,59);const n=Math.ceil((end-now)/864e5);if(n>1)d.textContent=` · ${n} dagar kvar`;else if(n===1)d.textContent=' · sista dagen idag!';else document.querySelector('.julbar').innerHTML='🎄 God jul! Beställningar nu levereras efter jul.';}
+const d=document.getElementById('julDagar');if(d){const now=new Date();const end=new Date(now.getFullYear(),11,15,23,59);const n=Math.ceil((end-now)/864e5);if(n>1)d.textContent=` · ${n} dagar kvar`;else if(n===1)d.textContent=' · sista dagen idag!';else document.querySelector('.julbar').innerHTML='🎄 För sent för leverans före jul? <a href="presentkort.html" style="color:inherit">Ge ett presentkort</a> – du får det direkt.';}
 }catch(e){}})();
 </script>
 </body>
