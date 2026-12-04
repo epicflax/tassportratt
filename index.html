@@ -307,6 +307,20 @@ body{background:#f6efe5}
  .kort .namn{font-size:17px;padding:5px 20px}
  .jkvist{display:none}
 }
+
+/* ---- Jul v4: bilder från Jimmies skiss ---- */
+.hero3{background:#22140d url(hero-jul2.jpg) right center/cover no-repeat}
+.hero3::before{background:linear-gradient(90deg,rgba(34,20,13,.96) 0%,rgba(34,20,13,.85) 32%,rgba(34,20,13,.25) 50%,rgba(34,20,13,0) 62%)}
+.kort{background:none!important;padding:0 0 8px!important;box-shadow:none!important;outline:0!important}
+.kort.pop{outline:0!important}
+.kort .guld{width:100%!important;margin:0!important;box-shadow:0 18px 30px -18px rgba(60,30,10,.7)!important;border-radius:14px;overflow:hidden}
+.kort .guld img{aspect-ratio:1.15/1;object-fit:cover;border-radius:14px;box-shadow:none;transform:scale(1.15);transform-origin:50% 30%}
+.kort .namn{position:relative!important;bottom:auto!important;left:auto!important;transform:none!important;margin-top:-16px;z-index:1}
+.kort .pris{color:#a3282a!important;margin-top:6px}.kort .pris .ram{color:#5a4537!important}
+.kort .under{color:#5a4537}
+.kort .badge{top:10px;z-index:2}
+.gal3{row-gap:30px}
+@media (max-width:760px){.hero3 .txt::before{background-image:url(hero-jul2-mobil.jpg)!important;background-position:50% 50%!important}}
 </style>
 </head>
 <body>
@@ -342,10 +356,10 @@ body{background:#f6efe5}
 <h2 class="rubrik"><svg class="jkvist" viewBox="0 0 120 40" aria-hidden="true"><use href="#kvist"/></svg>Våra stilar<svg class="jkvist hoger" viewBox="0 0 120 40" aria-hidden="true"><use href="#kvist"/></svg></h2>
 <p class="ingress">Välj den stil som passar dig och din bästa vän.<br><small>Poster 30×40 cm på kraftigt matt papper – eller färdig i ram. Bilderna är exempel.</small></p>
 <div class="gal3">
-<button type="button" data-style="c" data-bg="varmvit" class="kort pop"><span class="badge">Vår favorit</span><span class="guld"><img src="stil-bage.jpg" alt="Exempel i stilen Båge" loading="lazy" width="600" height="800"></span><span class="namn">Båge</span><span class="pris">Poster 449 kr<br><span class="ram">Med ram 949 kr</span></span><span class="under">Mjuk bågform</span></button>
-<button type="button" data-style="a" data-bg="sand" class="kort"><span class="guld"><img src="stil-rektangel.jpg" alt="Exempel i stilen Rektangel" loading="lazy" width="600" height="800"></span><span class="namn">Rektangel</span><span class="pris">Poster 449 kr<br><span class="ram">Med ram 949 kr</span></span><span class="under">Klassisk och tidlös</span></button>
-<button type="button" data-style="b" data-bg="salvia" class="kort"><span class="guld"><img src="stil-cirkel.jpg" alt="Exempel i stilen Cirkel" loading="lazy" width="600" height="800"></span><span class="namn">Cirkel</span><span class="pris">Poster 449 kr<br><span class="ram">Med ram 949 kr</span></span><span class="under">Mjuk och modern</span></button>
-<button type="button" data-style="a" data-bg="svart" class="kort"><span class="guld"><img src="stil-mork.jpg" alt="Exempel i stilen Mörk" loading="lazy" width="600" height="800"></span><span class="namn">Mörk</span><span class="pris">Poster 449 kr<br><span class="ram">Med ram 949 kr</span></span><span class="under">Exklusiv känsla</span></button>
+<button type="button" data-style="c" data-bg="varmvit" class="kort pop"><span class="badge">Vår favorit</span><span class="guld"><img src="jul-stil-bage.jpg" alt="Exempelbild i stilen Båge" loading="lazy" width="600" height="520"></span><span class="namn">Båge</span><span class="pris">Poster 449 kr<br><span class="ram">Med ram 949 kr</span></span><span class="under">Mjuk bågform</span></button>
+<button type="button" data-style="a" data-bg="sand" class="kort"><span class="guld"><img src="jul-stil-rektangel.jpg" alt="Exempelbild i stilen Rektangel" loading="lazy" width="600" height="520"></span><span class="namn">Rektangel</span><span class="pris">Poster 449 kr<br><span class="ram">Med ram 949 kr</span></span><span class="under">Klassisk och tidlös</span></button>
+<button type="button" data-style="b" data-bg="salvia" class="kort"><span class="guld"><img src="jul-stil-cirkel.jpg" alt="Exempelbild i stilen Cirkel" loading="lazy" width="600" height="520"></span><span class="namn">Cirkel</span><span class="pris">Poster 449 kr<br><span class="ram">Med ram 949 kr</span></span><span class="under">Mjuk och modern</span></button>
+<button type="button" data-style="a" data-bg="svart" class="kort"><span class="guld"><img src="jul-stil-mork.jpg" alt="Exempelbild i stilen Mörk" loading="lazy" width="600" height="520"></span><span class="namn">Mörk</span><span class="pris">Poster 449 kr<br><span class="ram">Med ram 949 kr</span></span><span class="under">Exklusiv känsla</span></button>
 </div>
 <div class="wish"><strong>Önskar du en annan storlek, färg eller något eget?</strong><br>Mejla <a href="mailto:epicflax80@gmail.com">epicflax80@gmail.com</a> så försöker vi lösa det tillsammans.</div>
 <div class="center"><a class="greencta" href="#bestall">Skapa ditt Tassporträtt nu <span aria-hidden="true">→</span></a></div>
