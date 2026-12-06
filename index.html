@@ -765,5 +765,6 @@ const sn=document.querySelector('.hero3 .snow');if(sn){for(let i=0;i<38;i++){con
 const d=document.getElementById('julDagar');if(d){const now=new Date();const end=new Date(now.getFullYear(),11,15,23,59);const n=Math.ceil((end-now)/864e5);if(n>1)d.textContent=` · ${n} dagar kvar`;else if(n===1)d.textContent=' · sista dagen idag!';else document.querySelector('.julbar').innerHTML='🎄 För sent för leverans före jul? <a href="presentkort.html" style="color:inherit">Ge ett presentkort</a> – du får det direkt.';}
 }catch(e){}})();
 </script>
+<script src="matning.js" defer></script>
 </body>
 </html>
