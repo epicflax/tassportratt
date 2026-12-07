@@ -321,11 +321,25 @@ body{background:#f6efe5}
 .kort .badge{top:10px;z-index:2}
 .gal3{row-gap:30px}
 @media (max-width:760px){.hero3 .txt::before{background-image:url(hero-jul3-mobil.jpg)!important;background-position:50% 50%!important}}
+
+/* ---- Mobil v5: knappen och priset direkt synliga ---- */
+.hero3 .gratis{margin:10px 0 0;color:#e9dccb;font:400 14px Inter,sans-serif}
+@media (max-width:760px){
+ .julbar .jl{display:none}
+ .hero3 .txt{display:flex;flex-direction:column;padding-bottom:26px}
+ .hero3 .txt::before{height:62vw!important;order:-1}
+ .hero3 .snow{height:62vw}
+ .hero3 h1{order:0;margin-top:-34px;margin-bottom:14px;font-size:26px}
+ .hero3 .greencta{order:1;font-size:17px;padding:15px 18px}
+ .hero3 .gratis{order:2;text-align:center}
+ .hero3 .hrow{order:3;margin-top:18px}
+ .hero3 .lead{order:4;margin:18px 0 0;font-size:16px}
+}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="kvist" viewBox="0 0 120 40"><path d="M4 22C30 18 60 18 116 20" stroke="#2f5a2c" stroke-width="2.5" fill="none"/><g fill="#3f7a35"><path d="M20 21l-8-9 12 5zM20 21l-8 9 12-5zM38 20l-7-10 11 6zM38 20l-7 10 11-6zM56 20l-6-10 10 6zM56 20l-6 10 10-6zM90 20l6-10-10 6zM90 20l6 10-10-6zM106 20l7-9-11 5zM106 20l7 9-11-5z"/></g><path d="M66 14c-6-6-14-3-11 2 2 3 8 2 11-2zM74 14c6-6 14-3 11 2-2 3-8 2-11-2z" fill="#b3262b"/><circle cx="70" cy="15" r="3" fill="#8e1e21"/><circle cx="66" cy="25" r="4" fill="#c1272d"/><circle cx="75" cy="26" r="4" fill="#c1272d"/></symbol></svg>
-<div class="julbar"><span class="tree">🎄</span>Beställ senast <b>15 december</b> för leverans före jul<span id="julDagar"></span></div>
+<div class="julbar"><span class="tree">🎄</span>Beställ senast <b>15 december</b><span class="jl"> för leverans före jul</span><span id="julDagar"></span></div>
 <nav class="nav3"><div class="wrap2">
 <a href="./" class="brand"><img src="logga.png" alt="Tassporträtt" width="200"></a>
 <div class="links"><a href="#sa-funkar-det">Så funkar det</a><a href="#inspiration">Stilar</a><a href="presentkort.html">Presentkort</a><a href="#fragor">Frågor &amp; svar</a><a href="villkor.html">Köpvillkor</a><a class="btn" href="#bestall">Beställ din tavla</a></div>
@@ -339,7 +353,8 @@ body{background:#f6efe5}
 <ul class="bock"><li>Välj mellan fyra tidlösa stilar</li><li>Ditt eget foto – du ser tavlan direkt</li><li>Alltid fri frakt</li></ul>
 <div class="prislapp" aria-label="Från 449 kronor, fri frakt"><svg class="rosett" viewBox="0 0 80 40" aria-hidden="true"><path d="M40 20C28 4 8 4 10 16c1 7 18 6 30 4zM40 20C52 4 72 4 70 16c-1 7-18 6-30 4z" fill="#b3262b"/><path d="M40 20l-10 18M40 20l10 18" stroke="#8e1e21" stroke-width="5" stroke-linecap="round"/><circle cx="40" cy="20" r="5" fill="#8e1e21"/></svg><span class="fr">Från</span><span class="kr">449 kr</span><span class="ff">– fri frakt –</span></div>
 </div>
-<a class="greencta" href="#bestall">Skapa din tavla <span aria-hidden="true">→</span></a>
+<a class="greencta" id="heroCta" href="#bestall">Ladda upp bild – se din tavla direkt <span aria-hidden="true">→</span></a>
+<p class="gratis">Gratis att testa – du betalar först när du är nöjd</p>
 </div>
 </section>
 <div class="trygg"><ul>
@@ -764,6 +779,16 @@ render();
 const sn=document.querySelector('.hero3 .snow');if(sn){for(let i=0;i<38;i++){const f=document.createElement('i');const z=2+Math.random()*6;f.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;opacity:${.45+Math.random()*.5};animation-duration:${9+Math.random()*12}s;animation-delay:${-Math.random()*20}s`;sn.appendChild(f);}}
 const d=document.getElementById('julDagar');if(d){const now=new Date();const end=new Date(now.getFullYear(),11,15,23,59);const n=Math.ceil((end-now)/864e5);if(n>1)d.textContent=` · ${n} dagar kvar`;else if(n===1)d.textContent=' · sista dagen idag!';else document.querySelector('.julbar').innerHTML='🎄 För sent för leverans före jul? <a href="presentkort.html" style="color:inherit">Ge ett presentkort</a> – du får det direkt.';}
 }catch(e){}})();
+</script>
+<script>
+document.getElementById('heroCta').addEventListener('click',function(e){
+  var f=document.getElementById('file'), b=document.getElementById('bestall');
+  if(!f) return;
+  e.preventDefault();
+  if(b) b.scrollIntoView({behavior:'smooth'});
+  try{ f.click(); }catch(err){}
+  if(window.tassMat) window.tassMat('klick','heroCta: öppnade bildval');
+});
 </script>
 <script src="matning.js" defer></script>
 </body>
