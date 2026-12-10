@@ -335,6 +335,16 @@ body{background:#f6efe5}
  .hero3 .hrow{order:3;margin-top:18px}
  .hero3 .lead{order:4;margin:18px 0 0;font-size:16px}
 }
+
+/* ---- Presentkortsknapp i toppen ---- */
+.hero3 .pkcta{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;padding:13px 22px;border:2px solid #f1e4d3;border-radius:999px;color:#fff8ee!important;text-decoration:none;font:600 16px Inter,sans-serif;background:rgba(255,255,255,.06)}
+.hero3 .pkcta:hover{background:rgba(255,255,255,.14)}
+.hero3 .pkinfo{margin:8px 0 0;color:#d9c9b5;font:400 13.5px Inter,sans-serif}
+@media (max-width:760px){
+ .hero3 .pkcta{order:2;width:100%;font-size:15.5px;padding:13px 12px;text-align:center}
+ .hero3 .pkinfo{order:2;text-align:center}
+ .hero3 .gratis{order:1}
+}
 </style>
 </head>
 <body>
@@ -355,6 +365,8 @@ body{background:#f6efe5}
 </div>
 <a class="greencta" id="heroCta" href="#bestall">Ladda upp bild – se din tavla direkt <span aria-hidden="true">→</span></a>
 <p class="gratis">Gratis att testa – du betalar först när du är nöjd</p>
+<a class="pkcta" id="heroPk" href="presentkort.html">🎁 Ge ett presentkort – inget foto behövs</a>
+<p class="pkinfo">Skriv ut direkt. Mottagaren väljer bild och stil själv när det passar.</p>
 </div>
 </section>
 <div class="trygg"><ul>
